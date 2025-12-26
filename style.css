@@ -1,0 +1,252 @@
+/* normalización: */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Incluye el padding y border en el tamaño total del elemento */
+    font-family: 'Inconsolata', monospace;
+    list-style: none; /* Quitar los puntos de las listas */
+    text-decoration: none; /* Quitar subrayados de los enlaces */
+    color:white;
+}
+
+body{
+    background-color: #121212;
+}
+
+header{
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    display:flex;
+    align-items: center; /* Alinea verticalmente los elementos */
+    justify-content: space-between; /* Espacio entre los elementos */
+    padding: 15px 3%;
+    background-color: transparent;
+} 
+
+.logo{
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.navlist{
+    display: flex; /*alinea los elementos de la lista ul en fila*/
+}
+
+.navlist a{
+    margin-left: 60px;
+    font-size: 15px;
+    font-weight: 500;
+    border: 2px solid transparent; /* borde transparente por defecto */
+    border-radius: 40px;
+    padding: 2px 10px;
+    transition: all 0.5s ease; /* Transición suave para el efecto hover */
+}
+
+.navlist a:hover{
+    border: 2px solid #ffffff; /* Línea redondeada blanca al pasar el cursor */
+    border-radius: 40px;
+}
+
+#menu-icon{
+    /* display:none; Oculta el icono del menú en pantallas grandes */
+    font-size:25px;
+    z-index: 101;
+    cursor:pointer
+}
+
+#menu-toggle{
+    display:none;
+}
+
+.menu-icon-action{
+    display: none;
+}
+
+.hero{
+    height: 100%;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(245.59deg, #35314e 0%, #00032b 25%, #131313 75%); /* Degradado de fondo */
+    position: relative; /* Para posicionar elementos hijos de forma absoluta */
+    display: grid; /* Usar grid layout para organizar el contenido del hero */
+    grid-template-columns: 1fr 1fr; /* Dos columnas de igual tamaño div texto y div img */
+    align-items: center; /* Centrar verticalmente los elementos */  
+    gap:2rem;
+}
+
+section{
+    padding: 0 8%;
+}
+
+.hero-text h5{
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.hero-text h1{
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-text h4{
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.hero-text p{
+    font-size: 80%;
+    margin-bottom: 40px;
+    line-height: 1.9;
+}
+
+.hero-img img{
+    width: 400px;
+    border: 1px solid transparent;
+    border-radius: 400px;
+    transition: all 0.3s linear;
+}
+
+.hero-img img:hover{
+    transform: scale(1.05);
+}
+
+.hero-text a{
+    display: inline-block;
+    background-color: #4d4d4d;
+    border: 1px solid transparent;
+    padding: 12px 30px;
+    line-height: 1.4;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 40px;
+    text-transform: uppercase;
+    transition: all 0.5s ease;
+}
+
+.hero-text a:hover{
+    background-color: transparent;
+    border: 1px solid #ffffff;
+    transform: translateX(8px);
+}
+
+.icons{
+    position:absolute;
+    top: 50vh;
+    padding: 0 3%;
+    transform: translateY(-50%)
+}
+
+.icons i{
+    display:block;
+    margin: 26px 0;
+    font-size: 24px;
+    transition: all 0.5s ease;
+}
+
+.icons i:hover{
+    color: #4d4d4d;
+    transform: translateY(-5px);
+}
+
+.scroll-down{
+    position: absolute;
+    bottom: 6%;
+    right: 3%;
+}
+
+.scroll-down i{
+    display: block;
+    padding: 12px;
+    font-size: 25px;
+    background-color: transparent;
+    border-radius: 30px;
+    transition: all 0.5s ease;
+}
+
+.scroll-down i:hover{
+    transform: translateY(-5px);
+    border: 2px solid #ffffff;
+}
+
+@media(max-width:992px){
+    section{
+        padding: 0 3%;
+        transition: .2s;
+    }
+
+    .hero-text{
+        padding-top:0;
+    }
+
+    .text-img{
+        text-align:center;
+    }
+
+    .hero-img img{
+        width: 80%;
+        margin: 10% 0 0 10%;
+    }
+
+    .icons{
+        display:none;
+    }
+
+    .scroll-down{
+        display:none;
+    }
+}
+
+@media(max-width:794px){
+
+    .menu-icon-action{
+        display: block;
+    }
+
+    #menu-icon{
+        display: block;
+    }
+
+    .hero-text{
+        text-align: center;
+        padding-top: 100px;
+    }
+
+    .hero-img{
+        margin: 0;
+    }
+
+    .hero{
+        height: 100%;
+        gap: 1rem;
+        grid-template-columns: 1fr; /* Una sola columna en pantallas pequeñas */
+    }
+
+    .navlist{
+        position:absolute;
+        top: 100%;
+        right: -100%;
+        width: 200px;
+        height: 180px;
+        background-color: #121212f5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-around;
+        transition: all 0.5s ease;
+    }
+
+    .navlist a{
+        display: block;
+        margin: 7px 0;
+    }
+
+    #menu-toggle:checked + label.menu-icon-action + ul{
+        right: 0;
+    }
+}
