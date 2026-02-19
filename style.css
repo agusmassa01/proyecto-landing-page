@@ -54,7 +54,8 @@ header{
     /* display:none; Oculta el icono del menú en pantallas grandes */
     font-size:25px;
     z-index: 101;
-    cursor:pointer
+    cursor:pointer;
+    display:none;
 }
 
 #menu-toggle{
@@ -237,7 +238,7 @@ section{
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: space-around;
+        justify-content: center;
         transition: all 0.5s ease;
     }
 
@@ -246,7 +247,9 @@ section{
         margin: 7px 0;
     }
 
-    #menu-toggle:checked + label.menu-icon-action + ul{
+
+    .navlist.open{
         right: 0;
     }
+
 }
